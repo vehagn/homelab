@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: vibe-rations
+  namespace: vibe-rations
+spec:
+  selector:
+    app: vibe-rations
+  ports:
+    - name: web
+      port: 80
+      targetPort: http

@@ -17,6 +17,8 @@ spec:
       server: '*'
     - namespace: 'claude-agent'
       server: '*'
+    - namespace: 'vibe-rations'
+      server: '*'
   clusterResourceWhitelist:
     - group: '*'
       kind: '*'
