@@ -31,3 +31,7 @@ override.tf.json
 
 *.pem
 *.crt
+# Thyra's local secrets and state: never in git.
+/.thyra/
+# .thyra/ as thyra reset left it: secrets, never in git.
+/.thyra.reset-*/

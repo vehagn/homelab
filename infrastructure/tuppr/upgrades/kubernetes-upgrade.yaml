@@ -1,0 +1,14 @@
+# The Kubernetes version the cluster runs. tuppr upgrades it as talosctl upgrade-k8s does:
+# every API server first, the kubelets last, then the manifests Talos started the
+# cluster with (CoreDNS, kube-proxy). https://tuppr.home-operations.com/kubernetes-upgrades/
+#
+# Keep it the same as spec.kubernetesVersion in machineconfig/cluster.yaml, which is what
+# new machines get. Thyra leaves running machines on the version they run.
+apiVersion: tuppr.home-operations.com/v1alpha1
+kind: KubernetesUpgrade
+metadata:
+  name: kubernetes
+spec:
+  kubernetes:
+    # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
+    version: v1.38.0-rc.0

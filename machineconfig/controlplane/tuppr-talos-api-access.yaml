@@ -1,0 +1,10 @@
+# tuppr (github.com/home-operations/tuppr) upgrades Talos and Kubernetes from inside the
+# cluster, so it needs os:admin on the Talos API: Talos hands that to pods in
+# system-upgrade, through a Secret it makes for tuppr's ServiceAccount. Anyone who can run
+# a pod there can do what os:admin does, on every machine: keep the namespace to tuppr.
+apiVersion: v1alpha1
+kind: KubeTalosAPIAccessConfig
+allowedRoles:
+  - os:admin
+allowedKubernetesNamespaces:
+  - system-upgrade

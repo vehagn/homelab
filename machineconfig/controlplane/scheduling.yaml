@@ -1,0 +1,7 @@
+# Control planes run ordinary pods too, which suits small clusters where every node is a
+# control plane. This drops the NoSchedule taint `talosctl gen config` puts on control
+# planes. Delete this file to keep workloads on dedicated workers.
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  $patch: delete

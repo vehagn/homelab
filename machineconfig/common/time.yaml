@@ -1,0 +1,6 @@
+# NTP for every machine. Use a local server instead if your network has one.
+apiVersion: v1alpha1
+kind: TimeSyncConfig
+ntp:
+  servers:
+    - time.cloudflare.com

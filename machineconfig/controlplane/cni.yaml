@@ -1,0 +1,10 @@
+# Cilium is this cluster's CNI and replaces kube-proxy (bootstrap/10-cilium.yaml installs it),
+# so Talos leaves out its own Flannel and kube-proxy. Until Cilium runs, the nodes are
+# NotReady: that is expected during the bootstrap.
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false

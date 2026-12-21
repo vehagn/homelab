@@ -1,0 +1,17 @@
+# Where a machine installs Talos when it first gets its config from Thyra.
+# wipe: true erases the disk the selector picks, so make it match only the OS disk. With
+# more than one NVMe drive, narrow it by size, model or serial, e.g.
+#   disk.transport == "nvme" && disk.size < 300u * GB
+# and keep the boot medium (USB stick, SD card, eMMC) and data disks out of it.
+# `thyra hardware report` on the machine lists its disks with these fields, and
+# `thyra hardware check <report>` shows which one this picks.
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  # The Image Factory's installer for the Cluster's schematic, or spec.talos.installer
+  # (Secure Boot), tagged with spec.talos.version. Upgrades use the same one.
+  image: ${TALOS_INSTALLER_IMAGE}
+provisioning:
+  diskSelector:
+    match: disk.transport == "nvme"
+  wipe: true

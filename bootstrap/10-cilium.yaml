@@ -1,0 +1,102 @@
+# Cilium, the cluster's CNI in place of Flannel and kube-proxy (machineconfig/controlplane/cni.yaml
+# turns those off). The nodes are NotReady until it runs, so it goes first.
+#
+# thyra bootstrap applies this once, when Kubernetes answers: the Job runs `cilium install`
+# from a control plane's host network, as Talos documents it (docs.siderolabs.com,
+# "Deploying Cilium CNI"). By hand it is `kubectl apply -f` of this file. From then on
+# Cilium is yours: a Flux HelmRelease named cilium in kube-system, with these values, takes
+# the release over.
+#
+# The values are what Talos needs: no cgroup automount, the capabilities Talos allows, and
+# the Kubernetes API through KubePrism (localhost:7445), since there is no kube-proxy.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cilium-install
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cilium-install
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: cilium-install
+    namespace: kube-system
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cilium-install-values
+  namespace: kube-system
+data:
+  values.yaml: |
+    ipam:
+      mode: kubernetes
+    kubeProxyReplacement: true
+    k8sServiceHost: localhost
+    k8sServicePort: 7445
+    cgroup:
+      autoMount:
+        enabled: false
+      hostRoot: /sys/fs/cgroup
+    securityContext:
+      capabilities:
+        ciliumAgent: [CHOWN, KILL, NET_ADMIN, NET_RAW, IPC_LOCK, SYS_ADMIN, SYS_RESOURCE, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+        cleanCiliumState: [NET_ADMIN, SYS_ADMIN, SYS_RESOURCE]
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cilium-install
+  namespace: kube-system
+spec:
+  backoffLimit: 10
+  template:
+    metadata:
+      labels:
+        app: cilium-install
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: cilium-install
+      hostNetwork: true
+      # No CNI yet: the nodes are NotReady and tainted, and this pod must run anyway.
+      tolerations:
+        - operator: Exists
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: Exists
+      containers:
+        - name: cilium-install
+          # renovate: datasource=github-releases depName=cilium/cilium-cli
+          image: quay.io/cilium/cilium-cli:v0.20.3
+          env:
+            # The API server on this node, straight: there is no Service routing yet.
+            - name: KUBERNETES_SERVICE_HOST
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: status.podIP
+            - name: KUBERNETES_SERVICE_PORT
+              value: "6443"
+          command:
+            - cilium
+            - install
+            # renovate: datasource=github-releases depName=cilium/cilium
+            - --version=v1.20.6
+            - --values=/values/values.yaml
+          volumeMounts:
+            - name: values
+              mountPath: /values
+      volumes:
+        - name: values
+          configMap:
+            name: cilium-install-values

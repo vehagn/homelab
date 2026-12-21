@@ -1,0 +1,30 @@
+# Flux itself, as a FluxInstance the Flux Operator reconciles, syncing clusters/homelab/ from
+# this repository. bootstrap/20-flux.yaml installed the operator with a copy of
+# it; from then on this file is the one that counts, since Flux syncs it from here.
+#
+# Flux does not check commit signatures here, as Thyra does for machineconfig/: anyone who
+# can push to feature/new-homelab changes what Flux applies. Protect the branch, or set
+# spec.sync's verification up (README: Flux).
+apiVersion: fluxcd.controlplane.io/v1
+kind: FluxInstance
+metadata:
+  name: flux
+  namespace: flux-system
+spec:
+  distribution:
+    version: "2.x"
+    registry: ghcr.io/fluxcd
+    artifact: oci://ghcr.io/controlplaneio-fluxcd/flux-operator-manifests
+  components:
+    - source-controller
+    - kustomize-controller
+    - helm-controller
+    - notification-controller
+  cluster:
+    type: kubernetes
+    networkPolicy: true
+  sync:
+    kind: GitRepository
+    url: git@github.com:vehagn/homelab.git
+    ref: refs/heads/feature/new-homelab
+    path: clusters/homelab

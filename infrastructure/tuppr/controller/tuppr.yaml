@@ -1,0 +1,29 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: tuppr
+  namespace: system-upgrade
+spec:
+  interval: 12h
+  url: oci://ghcr.io/home-operations/charts/tuppr
+  ref:
+    # renovate: datasource=docker depName=ghcr.io/home-operations/charts/tuppr
+    tag: 0.5.16
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: tuppr
+  namespace: system-upgrade
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: tuppr
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace

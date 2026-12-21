@@ -1,0 +1,6 @@
+# tuppr's namespace: Talos grants os:admin to pods here (KubeTalosAPIAccessConfig in the
+# control planes' Talos config), so nothing else should run in it.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: system-upgrade

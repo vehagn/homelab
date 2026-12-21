@@ -1,0 +1,54 @@
+# The registry cache (thyra zot): every pull goes through zot at 10.144.12.11:5000,
+# and straight to the registry when zot is down or doesn't answer.
+# Written by thyra zot config; run it again rather than edit this file.
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: docker.io
+endpoints:
+  - url: https://10.144.12.11:5000/v2/docker.io
+    overridePath: true
+---
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: ghcr.io
+endpoints:
+  - url: https://10.144.12.11:5000/v2/ghcr.io
+    overridePath: true
+---
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: registry.k8s.io
+endpoints:
+  - url: https://10.144.12.11:5000/v2/registry.k8s.io
+    overridePath: true
+---
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: quay.io
+endpoints:
+  - url: https://10.144.12.11:5000/v2/quay.io
+    overridePath: true
+---
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: factory.talos.dev
+endpoints:
+  - url: https://10.144.12.11:5000/v2/factory.talos.dev
+    overridePath: true
+---
+apiVersion: v1alpha1
+certificates: |
+  -----BEGIN CERTIFICATE-----
+  MIIBtTCCATygAwIBAgIQeCdczwz/R4p9QHYjHBYSIzAKBggqhkjOPQQDAzAbMRkw
+  FwYDVQQDExBUaHlyYSBwcml2YXRlIENBMB4XDTI2MTIyMTE2NDcyNVoXDTM2MTIx
+  ODE2NDgyNVowGzEZMBcGA1UEAxMQVGh5cmEgcHJpdmF0ZSBDQTB2MBAGByqGSM49
+  AgEGBSuBBAAiA2IABFggV61bTuA0zdnvHhFBW5bWgGsV10xU5ghdQGQC3MxnCfD1
+  XJqicwvpCQYM0L57b0FFBjCas55CirPnzvInW3UQDCM2ucWLK7Y0sUkMTNVrcwME
+  0gLmIZGG7V08MwYEIaNFMEMwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYB
+  Af8CAQAwHQYDVR0OBBYEFAEoQJ9/yM+ie2rVB4LjRGiOswgzMAoGCCqGSM49BAMD
+  A2cAMGQCMDC8ypYUepl/ayYqRRQ7LKifRRBxJ3pjnDw6NeDkgpCBJMiyhFFKPbRN
+  MfpeQlfeywIwIMvNDS7OG+cb5NK8t31lMGYjhZAfICMYNwoB2DZwGqz964kfqHq2
+  OL4vTrGmuvFa
+  -----END CERTIFICATE-----
+kind: TrustedRootsConfig
+name: registry-cache

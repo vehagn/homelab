@@ -1,0 +1,6 @@
+# Render quirk, not a setting: `talosctl gen config` emits a HostnameConfig with
+# `auto: stable`, which conflicts with the static hostnames set per machine. This drops
+# the generated one before the machine's own HostnameConfig is merged in.
+apiVersion: v1alpha1
+kind: HostnameConfig
+$patch: delete

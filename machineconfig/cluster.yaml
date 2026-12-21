@@ -1,0 +1,59 @@
+# The cluster every Machine in machines/ belongs to, and what they all share.
+apiVersion: thyroros.dev/v1alpha1
+kind: Cluster
+metadata:
+  name: homelab
+spec:
+  # The Kubernetes API endpoint: a VIP or load balancer in front of the control planes.
+  # Thyra's gates and drain reach Kubernetes here, so it must answer: until a VIP is
+  # configured, use the first control plane's own address (with one node, that node's).
+  # Empty until the first machine enrols: thyra bootstrap fills it in.
+  endpoint: ""
+  # The Kubernetes new machines get. Running machines keep theirs: tuppr's
+  # KubernetesUpgrade moves them, in the order Kubernetes needs. Keep the two the same.
+  # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
+  kubernetesVersion: v1.38.0-rc.0
+  talos:
+    # HeimdallOS: a Talos with the same API and machine configuration, whose
+    # images come from its own registry. It has no Image Factory, so
+    # machines install from the installer below, which thyra talos installer builds.
+    distribution: heimdallos
+    # The Talos new machines install. tuppr's TalosUpgrade moves running ones: keep the
+    # two the same.
+    # renovate: datasource=github-releases depName=HeimdallOS/heimdall
+    version: v1.15.0-heimdall.3
+    # The siderolabs/extensions release the schematic's official extensions come from:
+    # the one built for the kernel HeimdallOS v1.15.0-heimdall.3 carries
+    # (the same pkgs release). Move it by hand with the version, not with Renovate: the
+    # newest extensions are not always built for that kernel.
+    extensionsVersion: v1.15.0-rc.0
+    arch: amd64
+    # An Image Factory schematic, as the Factory takes it. Thyra works out its ID, and
+    # changing it reinstalls the machines at the version they run, one at a time. Empty is vanilla Talos. Add what your
+    # hardware needs, for example
+    #
+    #   schematic:
+    #     customization:
+    #       systemExtensions:
+    #         officialExtensions:
+    #           - siderolabs/intel-ucode       # or siderolabs/amd-ucode
+    #           - siderolabs/realtek-firmware  # NICs whose driver needs a firmware blob
+    #
+    # Check `talosctl get links` on the first boot: the boot medium needs the NIC's
+    # driver to reach Thyra at all. The per-machine enrolment kernel argument is NOT
+    # here: tokens are secret, so boot media are built locally with the imager.
+    schematic:
+      customization: {}
+    # Where machines install and upgrade from, without the tag (another one reinstalls
+    # them, as a new schematic does). Secure Boot needs your own signed one, and
+    # HeimdallOS one of your own in any case (thyra talos installer
+    # builds and pushes it; push it again for each new version, before tuppr upgrades).
+    installer: "10.144.12.11:5000/heimdallos/installer"
+    # Secure Boot with your own keys (thyra talos keys): signed boot media and installer.
+    secureBoot: true
+  enrolment:
+    # Where machines reach Thyra from their boot media.
+    url: https://10.144.12.11:8443
+    # Machines ask with their serial number, shown for you to compare. Most VMs have
+    # none, and Talos waits 90 seconds for one before each ask: false leaves it out.
+    # serial: false

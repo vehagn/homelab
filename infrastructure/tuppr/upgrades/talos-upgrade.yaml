@@ -1,0 +1,19 @@
+# The Talos version every machine runs. tuppr moves them one at a time, behind its health
+# checks: https://tuppr.home-operations.com/talos-upgrades/
+#
+# Keep it the same as spec.talos.version in machineconfig/cluster.yaml, which is what new
+# machines install: Renovate bumps both with the same comment. Thyra waits while tuppr
+# has a node in flight, and reinstalls for a new schematic or installer at the version a
+# machine runs, so change those in a commit of their own.
+#
+# tuppr upgrades a machine to the image it was installed from with the new tag, so push
+# that installer before you bump the version: thyra talos installer, with the new version
+# in cluster.yaml, builds and pushes 10.144.12.11:5000/heimdallos/installer:<version>.
+apiVersion: tuppr.home-operations.com/v1alpha1
+kind: TalosUpgrade
+metadata:
+  name: cluster
+spec:
+  talos:
+    # renovate: datasource=github-releases depName=HeimdallOS/heimdall
+    version: v1.15.0-heimdall.3

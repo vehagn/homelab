@@ -1,0 +1,30 @@
+# tuppr in two steps: the controller with its CRDs, then the upgrades, which need them.
+# Flux applies infrastructure/tuppr/ from here; Thyra reads none of it.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: tuppr
+  namespace: flux-system
+spec:
+  interval: 1h
+  path: ./infrastructure/tuppr/controller
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: tuppr-upgrades
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: tuppr
+  interval: 1h
+  path: ./infrastructure/tuppr/upgrades
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
