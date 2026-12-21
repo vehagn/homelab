@@ -58,7 +58,7 @@ data:
         networkPolicy: true
       sync:
         kind: GitRepository
-        url: git@github.com:vehagn/homelab.git
+        url: https://github.com/vehagn/homelab.git
         ref: refs/heads/feature/new-homelab
         path: clusters/homelab
 ---
