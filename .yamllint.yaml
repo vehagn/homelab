@@ -2,7 +2,6 @@ extends: default
 
 yaml-files:
   - '*.yaml'
-  - '*.yml'
 
 ignore: |
   README.md
