@@ -8,7 +8,7 @@ spec:
   # Thyra's gates and drain reach Kubernetes here, so it must answer: until a VIP is
   # configured, use the first control plane's own address (with one node, that node's).
   # Empty until the first machine enrols: thyra bootstrap fills it in.
-  endpoint: ""
+  endpoint: https://192.168.1.203:6443
   # The Kubernetes new machines get. Running machines keep theirs: tuppr's
   # KubernetesUpgrade moves them, in the order Kubernetes needs. Keep the two the same.
   # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
