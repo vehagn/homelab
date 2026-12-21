@@ -48,7 +48,7 @@ spec:
     # them, as a new schematic does). Secure Boot needs your own signed one, and
     # HeimdallOS one of your own in any case (thyra talos installer
     # builds and pushes it; push it again for each new version, before tuppr upgrades).
-    installer: "10.144.12.11:5000/heimdallos/installer"
+    installer: "10.144.12.11:5443/heimdallos/installer"
     # Secure Boot with your own keys (thyra talos keys): signed boot media and installer.
     secureBoot: true
   enrolment:
