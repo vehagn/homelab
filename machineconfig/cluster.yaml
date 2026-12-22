@@ -43,7 +43,12 @@ spec:
     # driver to reach Thyra at all. The per-machine enrolment kernel argument is NOT
     # here: tokens are secret, so boot media are built locally with the imager.
     schematic:
-      customization: {}
+      customization:
+        systemExtensions:
+          officialExtensions:
+            - siderolabs/intel-ucode
+            - siderolabs/i915
+            - siderolabs/realtek-firmware
     # Where machines install and upgrade from, without the tag (another one reinstalls
     # them, as a new schematic does). Secure Boot needs your own signed one, and
     # HeimdallOS one of your own in any case (thyra talos installer

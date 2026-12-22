@@ -13,5 +13,5 @@ installer:
   image: ${TALOS_INSTALLER_IMAGE}
 provisioning:
   diskSelector:
-    match: disk.transport == "nvme"
+    match: disk.transport == "nvme" && disk.model == "KINGSTON SEDC2000BYM8240G"
   wipe: true

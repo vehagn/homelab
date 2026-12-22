@@ -1,0 +1,15 @@
+# Names of your own for the machines' links, by where the NIC sits (its PCI bus
+# path), so every machine built the same gets the same ones: use them in place of
+# Talos's names (enp1s0) in LinkConfig, VIPs and the like. Written by Thyra from
+# hilbert's hardware; a machine without a link here just doesn't get it.
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: ceph
+selector:
+  match: link.bus_path == "0000:01:00.0"
+---
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: lan
+selector:
+  match: link.bus_path == "0000:02:00.0"

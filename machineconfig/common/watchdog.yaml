@@ -1,0 +1,16 @@
+# The hardware watchdog: Talos pings it, and the board resets a machine that stops
+# (a kernel lockup) after the timeout. wdat_wdt drives an ACPI WDAT watchdog, iTCO_wdt
+# Intel's TCO timer; whichever the board has becomes /dev/watchdog0 (with both, the
+# kernel takes WDAT). A board with neither: delete this file.
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: wdat_wdt
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: iTCO_wdt
+---
+apiVersion: v1alpha1
+kind: WatchdogTimerConfig
+device: /dev/watchdog0
+timeout: 1m
