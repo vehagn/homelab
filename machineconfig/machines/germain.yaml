@@ -1,0 +1,11 @@
+apiVersion: thyroros.dev/v1alpha1
+kind: Machine
+metadata:
+  name: germain
+spec:
+  role: controlplane
+  uuid: 1e000000-4506-3fe1-0101-001e0645e140
+  serial: Default string
+  mac: 00:1e:06:45:e4:93
+  tokenSha256: 495116c70e4460ea4d88052a7d50ffdafb181178902559986d5af255db1f1b6e
+  address: 192.168.1.199
