@@ -1,0 +1,11 @@
+apiVersion: thyroros.dev/v1alpha1
+kind: Machine
+metadata:
+  name: dirac
+spec:
+  role: controlplane
+  uuid: 1e000000-4506-ece3-0101-001e0645e3ed
+  serial: Default string
+  mac: 00:1e:06:45:e6:36
+  tokenSha256: 4cc2ca3e632bcbd0bebca349166ca23f8fa7e7efd74d2a463efb07cd93cdeeab
+  address: 192.168.1.98
